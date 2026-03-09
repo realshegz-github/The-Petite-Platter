@@ -1,0 +1,164 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  
+  /* Petite Platter Brand Colors */
+  --brand-primary-dark: #7F371F;
+  --brand-primary: #9F5A3B;
+  --brand-primary-light: #B87956;
+  --brand-cream: #E8CAB0;
+  --brand-cream-light: #E7E1D5;
+  
+  --background: #FDFCFA;
+  --foreground: #2C1810;
+  --card: #ffffff;
+  --card-foreground: #2C1810;
+  --popover: #ffffff;
+  --popover-foreground: #2C1810;
+  --primary: #9F5A3B;
+  --primary-foreground: #ffffff;
+  --secondary: #E8CAB0;
+  --secondary-foreground: #2C1810;
+  --muted: #E7E1D5;
+  --muted-foreground: #6B5B51;
+  --accent: #B87956;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(159, 90, 59, 0.15);
+  --input: transparent;
+  --input-background: #f8f6f3;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #B87956;
+  --radius: 0.5rem;
+  
+  /* Typography */
+  --font-headline: "Butcherly", serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+.dark {
+  --background: #1a0f0a;
+  --foreground: #F5EFE7;
+  --card: #2C1810;
+  --card-foreground: #F5EFE7;
+  --popover: #2C1810;
+  --popover-foreground: #F5EFE7;
+  --primary: #B87956;
+  --primary-foreground: #ffffff;
+  --secondary: #7F371F;
+  --secondary-foreground: #F5EFE7;
+  --muted: #3D2418;
+  --muted-foreground: #B8A89B;
+  --accent: #9F5A3B;
+  --accent-foreground: #ffffff;
+  --border: rgba(184, 121, 86, 0.2);
+  --input: #3D2418;
+  --ring: #B87956;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Brand colors */
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-light: var(--brand-primary-light);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-cream-light: var(--brand-cream-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  html {
+    font-size: var(--font-size);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+    letter-spacing: 0.02em;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  p {
+    font-family: var(--font-body);
+    line-height: 1.7;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
