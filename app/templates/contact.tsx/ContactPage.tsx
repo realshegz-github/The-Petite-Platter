@@ -1,7 +1,19 @@
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import heroBg from "../../assets/hero-culinary.jpg";
+import { useLocation } from 'react-router';
 export function ContactPage() {
+    const location = useLocation();
+
+useEffect(() => {
+  if (location.hash) {
+    const el = document.querySelector(location.hash);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+}, [location]);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -187,7 +199,7 @@ export function ContactPage() {
 
             {/* Contact Form */}
             <div>
-              <div className="bg-white border-2 rounded-lg p-6 lg:p-8 shadow-lg" style={{ borderColor: '#E8CAB0' }}>
+              <div id="enquiry-form" className="bg-white border-2 rounded-lg p-6 lg:p-8 shadow-lg" style={{ borderColor: '#E8CAB0' }}>
                 <h2 
                   className="text-2xl lg:text-3xl mb-6"
                   style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
