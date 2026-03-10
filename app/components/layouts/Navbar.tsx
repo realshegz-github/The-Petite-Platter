@@ -64,7 +64,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Link
-                to="/contact"
+                to="/contact#enquiry-form"
                 className="px-6 py-2.5 rounded-md text-white transition-all duration-200 hover:shadow-lg"
                 style={{ backgroundColor: '#9F5A3B' }}
               >
@@ -73,13 +73,17 @@ export function Navbar() {
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+           <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className={`md:hidden p-2 rounded-md transition-colors ${
+            scrolled
+              ? "text-gray-700 hover:bg-gray-100"
+              : "text-white hover:bg-white/10"
+          }`}
+          aria-label="Toggle menu"
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
           </div>
         </nav>
 

@@ -35,56 +35,9 @@ export function HomePage() {
   ];
 
   return (
-    <div className="overflow-hidden">
+    <div className="">
       {/* Hero Section */}
-      <section
-  className="relative min-h-screen text-white flex items-center justify-center overflow-hidden pt-32 pb-16 bg-cover bg-center"
-  style={{ backgroundImage: `url(${heroBg})` }}
->
-  {/* Overlay gradient */}
-  <div className="absolute inset-0 bg-black/70"></div>
-
-  <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-    <div className="max-w-4xl mx-auto space-y-6 lg:space-y-8">
-      <h1
-        className="text-4xl sm:text-5xl lg:text-7xl mb-4 lg:mb-6"
-        style={{
-          fontFamily: "var(--font-headline)",
-          color: "#9F5A3B",
-          lineHeight: "1.1",
-        }}
-      >
-        Welcome to<br />Petite Platter®
-      </h1>
-
-      <p
-        className="text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed"
-        // style={{ color: "#6B5B51" }}
-      >
-        Creating refined small bites and thoughtfully composed dishes for
-        beautifully considered events
-      </p>
-
-      <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
-        <Link
-          to="/menu"
-          className="px-8 py-4 rounded-md text-white text-base lg:text-lg transition-all duration-200 hover:shadow-xl hover:scale-105 w-full sm:w-auto"
-          style={{ backgroundColor: "#9F5A3B" }}
-        >
-          View Our Menu
-        </Link>
-
-        <Link
-          to="/contact"
-          className="inline-block bg-white/20 hover:bg-white/30 px-8 py-4 rounded-md text-white text-base lg:text-lg transition-all duration-200 hover:shadow-xl hover:scale-105 rounded-lg backdrop-blur-sm transition-colors border border-white/30"
-          // style={{ borderColor: "#9F5A3B", color: "#9F5A3B" }}
-        >
-          Enquire Now
-        </Link>
-      </div>
-    </div>
-  </div>
-</section>
+     
 
       {/* About Preview Section */}
       <section className="py-16 lg:py-24 bg-white">

@@ -1,3 +1,4 @@
+import HeroBanner from "~/templates/landing/HeroBanner";
 import type { Route } from "./+types/home";
 import { HomePage } from "~/templates/landing/HomePage";
 
@@ -9,5 +10,6 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <><HomePage/></>;
+  return <><HeroBanner/>
+  <HomePage/></>;
 }
