@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { motion, type Variants } from "framer-motion";
-import heroBg from "../../assets/hero-culinary.jpg";
+import heroBg from "../../assets/homepage.jpg";
 
 const container: Variants = {
   hidden: { opacity: 0 },
@@ -53,15 +53,17 @@ const HeroBanner = () => {
               fontFamily: "var(--font-headline)",
               color: "#9F5A3B",
               lineHeight: "1.1",
+              textShadow: "0 2px 24px rgba(0,0,0,0.45)",
             }}
           >
-            Welcome to <br /> Petite Platter®
+            Welcome to <br /> The Petite Platter
           </motion.h1>
 
           {/* Description */}
           <motion.p
             variants={fadeUp}
             className="text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed"
+            style={{ textShadow: "0 1px 12px rgba(0,0,0,0.5)" }}
           >
             Creating refined small bites and thoughtfully composed dishes for
             beautifully considered events

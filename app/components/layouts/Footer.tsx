@@ -49,17 +49,19 @@ function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <Phone size={16} className="mt-0.5 flex-shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <a href="tel:+2349036494557" className="hover:text-accent transition-colors">
+                  0903 649 4557
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail size={16} className="mt-0.5 flex-shrink-0" />
-                <a href="mailto:hello@petiteplatter.com" className="hover:text-accent transition-colors">
-                  hello@petiteplatter.com
+                <a href="mailto:info@petiteplatter.com" className="hover:text-accent transition-colors">
+                  info@petiteplatter.com
                 </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0" />
-                <span>123 Gourmet Lane<br />Culinary City, CC 12345</span>
+                <span>123 Gourmet Lane, Culinary City, Lagos, Nigeria</span>
               </li>
             </ul>
           </div>
@@ -71,8 +73,7 @@ function Footer() {
               <li className="flex items-start gap-2">
                 <Clock size={16} className="mt-0.5 flex-shrink-0" />
                 <div>
-                  <p>Mon - Fri: 9am - 8pm</p>
-                  <p>Sat: 10am - 10pm</p>
+                  <p>Mon - Sat: 9am - 6pm</p>
                   <p>Sun: Closed</p>
                 </div>
               </li>
@@ -83,7 +84,7 @@ function Footer() {
         {/* Divider */}
         <div className="border-t border-secondary-foreground border-opacity-20 pt-8">
           <p className="text-center text-sm opacity-75">
-            &copy; 2024 The Petite Platter. All rights reserved. | Crafted with culinary passion
+            &copy; 2026 The Petite Platter. All rights reserved. | Crafted with culinary passion
           </p>
         </div>
         </div>

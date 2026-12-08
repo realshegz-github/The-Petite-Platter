@@ -3,6 +3,16 @@ import { Link } from 'react-router';
 import { ChefHat } from 'lucide-react';
 import { ImageWithFallback } from '~/components/fig/ImageWithFallback';
 import heroBg from "../../assets/hero-culinary.jpg";
+import canapes1 from "../../assets/canapes1.jpg";
+import sandwich1 from "../../assets/sandwich1.jpg";
+import poultry1 from "../../assets/poultry1.jpg";
+import beef2 from "../../assets/beef2.jpg";
+import seafood2 from "../../assets/seafood2.jpg";
+import salads1 from "../../assets/salads1.jpg";
+import otherImg from "../../assets/other.jpg";
+import sweetOption1 from "../../assets/sweet-option1.jpg";
+import smallPlates1 from "../../assets/small-plates1.jpg";
+import corporateBoxes3 from "../../assets/corporate-boxes3.jpg";
 
 export function MenuPage() {
   const [activeCategory, setActiveCategory] = useState('canapes');
@@ -23,68 +33,69 @@ export function MenuPage() {
   const menuData = {
     canapes: {
       title: 'Canapés - Crostinis, Bruschetta & Breads',
-      image: 'https://images.unsplash.com/photo-1760594308930-06b631dd916b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nJTIwc21hbGwlMjBwbGF0ZXMlMjBlbGVnYW50JTIwZm9vZHxlbnwxfHx8fDE3NzI4MDI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: canapes1,
       items: [
-        'Grilled Chicken Panzanella',
         'Duck Crostini with Blackberry-Thyme Jam & Brie',
         'Missouri Toast',
         'Prosciutto Brie Crostini',
         'Honey Maple Butter Biscuits',
         'Butter Garlic and Herb Focaccia Bites / Smoked Mediterranean Dip',
-        'Garlic Bread',
         'Maple & Soy Glazed Chicken Panzanella',
       ],
     },
     sandwiches: {
       title: 'Sandwiches and Burgers',
-      image: 'https://images.unsplash.com/photo-1769812343875-c40f9ec7f846?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2F0ZXJpbmclMjBmb29kJTIwZWxlZ2FudCUyMGV2ZW50fGVufDF8fHx8MTc3MjgwMjg4Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: sandwich1,
       items: [
         'Chicken Caesar Mini Croissant',
         'Turkey Bacon Avocado Focaccia Sandwich',
         'Chicken and Sweetcorn',
         'Cranberry Jalapeño Chicken Sandwich',
         'Tuna Delight',
+        'Prawn & Mayo',
+        'Hot Honey Chicken Slider',
+        'Fillet "O" Fish Burger',
       ],
     },
     poultry: {
       title: 'Poultry',
-      image: 'https://images.unsplash.com/photo-1762631883174-6ea8c0cdc5ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlja2VuJTIwd2luZ3MlMjBjcmlzcHklMjBmb29kJTIwcGhvdG9ncmFwaHl8ZW58MXx8fHwxNzcyODAyODg2fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: poultry1,
       items: [
         'Chicken Potato Croquette',
         'Bourbon Glazed Sesame Chicken Skewers',
-        'Rum and Ginger Beer Glazed Crispy Chicken Wings',
         'Jerk Chicken Wings',
         'Honey Suya Chicken Wings',
-        'Bourbon Glazed Chicken Wings',
         'Pineapple Chicken or Pork Balls',
         'Awo Tartlet',
         'Bang Bang Chicken Skewers',
+        'Salt & Pepper Wings',
+        'Guinea Fowl Tartlets',
       ],
     },
     beef: {
       title: 'Beef',
-      image: 'https://images.unsplash.com/photo-1719329466280-30d8a22e7cb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZWVmJTIwcmlicyUyMGdyaWxsZWQlMjBmb29kJTIwcGhvdG9ncmFwaHl8ZW58MXx8fHwxNzcyODAyODg3fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: beef2,
       items: [
         'Goat Meat Tacos',
         'Beef Stuffed Plantain Croquettes',
         'Korean Corn Dogs',
         'Ox Tail Empanadas',
         'Meatloaf Cupcake Topped (Bacon Jam and Potato Mash)',
-        'Tamarind Pork Ribs',
+        'Jerk Ribs',
         'Dundun Philly Pockets (Smokey)',
         'Plantain Pies',
-        'GizTaco (Smokey)',
         'Shredded Beef Suya Potato Waffle Disks',
         'Mini Cottage Pies',
+        'Korean Meatballs',
+        'Italian Meatballs',
       ],
     },
     seafood: {
       title: 'Seafood',
-      image: 'https://images.unsplash.com/photo-1712318457454-2085a9150cd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGxpbmd1aW5lJTIwZm9vZCUyMHBob3RvZ3JhcGh5fGVufDF8fHx8MTc3MjgwMjg4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: seafood2,
       items: [
         'Crispy Prawn Balls',
-        'Grilled Miso Salmon on a Bed of Arugula Peach Salad',
-        'Mini Tuna Bites',
+        'Grilled Miso Salmon on a Bed of Arugula',
         'Asian Burger Slider',
         'Shrimp Rolls',
         'Shrimp Toast',
@@ -95,7 +106,7 @@ export function MenuPage() {
     },
     salads: {
       title: 'Salads',
-      image: 'https://images.unsplash.com/photo-1760594308930-06b631dd916b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nJTIwc21hbGwlMjBwbGF0ZXMlMjBlbGVnYW50JTIwZm9vZHxlbnwxfHx8fDE3NzI4MDI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: salads1,
       items: [
         'Miso Salmon on a Bed of Arugula Peach Salad',
         'Mini Chicken Caesar Salad Cups',
@@ -104,19 +115,19 @@ export function MenuPage() {
     },
     others: {
       title: 'Others',
-      image: 'https://images.unsplash.com/photo-1769812343875-c40f9ec7f846?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2F0ZXJpbmclMjBmb29kJTIwZWxlZ2FudCUyMGV2ZW50fGVufDF8fHx8MTc3MjgwMjg4Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: otherImg,
       items: [
         'Sweet Potato Sesame Balls',
         'Spicy Tomato and Thyme Arancini / Stuffed with Spicy Guinea Fowl',
         'Mini Crisp Plantain Waffles and Chicken Gizzards / Gizdo Cups',
         'Korean Corn Dogs',
         'Patatas Bravas or Potato Pavé',
-        'Potato Ring',
+        'Ewa Agoyin Hummus Flatbread',
       ],
     },
     sweet: {
       title: 'Sweet Options',
-      image: 'https://images.unsplash.com/photo-1588007327841-9ccff3ef0288?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNzZXJ0JTIwdGFydCUyMHBhc3RyeSUyMGVsZWdhbnR8ZW58MXx8fHwxNzcyODAyODg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+      image: sweetOption1,
       items: [
         'Flat Crisp Waffle Disks - Filled with Dulce de Leche',
         'Mini Tarts – Chocolate & Caramel, Berry',
@@ -128,26 +139,25 @@ export function MenuPage() {
     },
     smallplates: {
       title: 'Small Plates and After-Party Bites',
-      image: 'https://images.unsplash.com/photo-1712318457454-2085a9150cd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGxpbmd1aW5lJTIwZm9vZCUyMHBob3RvZ3JhcGh5fGVufDF8fHx8MTc3MjgwMjg4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: smallPlates1,
       items: [
-        { name: 'Rasta Pasta & Jerk Chicken', price: 'N6,000' },
-        { name: 'Loaded Fries with Chicken and Beef Suya', price: 'N6,500' },
-        { name: 'Prawn Linguine with Cherry Tomatoes', price: 'N6,500' },
-        { name: 'Chicken and Mushroom Pasta', price: 'N6,500' },
-        { name: 'Guava/Lime Glazed Beef Ribs & Silky Potato Mash with Jamaican Slaw', price: 'N7,500' },
-        { name: 'Mini Belgian Waffles with Crispy Chicken Wings', price: 'N5,500' },
-        { name: 'Oxtail with Rice and Peas, Plantain Waffle Disk', price: 'N7,500' },
-        { name: 'Asun Jollof', price: 'TBA' },
-        { name: 'Lamb Chops and Grilled Creamy Potatoes', price: 'N8,500' },
-        { name: 'Chicken Stir-fry Noodles', price: 'N5,500' },
-        { name: 'Hibachi Bowl - Special Fried Rice with Sliced Beef Steak and a Drizzle of Yum-Yum Sauce', price: 'N6,500' },
-        { name: 'Ewa Agoyin Waffle', price: 'N5,000' },
-        { name: 'White Rice and Fried Palm Oil Stew with Protein Cutlets', price: 'N6,500' },
+        'Rasta Pasta & Jerk Chicken',
+        'Loaded Fries with Chicken and Beef Suya',
+        'Prawn Linguine with Cherry Tomatoes',
+        'Chicken and Mushroom Pasta',
+        'Guava/Lime Glazed Beef Ribs & Silky Potato Mash with Jamaican Slaw',
+        'Mini Belgian Waffles with Crispy Chicken Wings',
+        'Oxtail with Rice and Peas, Plantain Waffle Disk',
+        'Asun Jollof',
+        'Lamb Chops and Grilled Creamy Potatoes',
+        'Chicken Stir-fry Noodles',
+        'Hibachi Bowl - Special Fried Rice with Sliced Beef Steak and a Drizzle of Yum-Yum Sauce',
+        'Ewa Agoyin Waffle',
       ],
     },
     corporate: {
       title: 'Corporate Food Branded Pack Options',
-      image: 'https://images.unsplash.com/photo-1769812343875-c40f9ec7f846?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3ZWRkaW5nJTIwY2F0ZXJpbmclMjBmb29kJTIwZWxlZ2FudCUyMGV2ZW50fGVufDF8fHx8MTc3MjgwMjg4Nnww&ixlib=rb-4.1.0&q=80&w=1080',
+      image: corporateBoxes3,
       items: [
         'Rasta Pasta, Jerk Chicken and Seasonal Sautéed Vegetables',
         'Prawn Linguine with Cherry Tomatoes',
@@ -238,19 +248,7 @@ export function MenuPage() {
                     className="p-4 lg:p-6 rounded-lg border transition-all duration-300 hover:shadow-md"
                     style={{ borderColor: '#E8CAB0', backgroundColor: '#FDFCFA' }}
                   >
-                    {typeof item === 'string' ? (
-                      <p className="text-base lg:text-lg text-gray-800">{item}</p>
-                    ) : (
-                      <div className="flex justify-between items-start gap-4">
-                        <p className="text-base lg:text-lg text-gray-800 flex-1">{item.name}</p>
-                        <span 
-                          className="text-base lg:text-lg font-medium flex-shrink-0"
-                          style={{ color: '#9F5A3B' }}
-                        >
-                          {item.price}
-                        </span>
-                      </div>
-                    )}
+                    <p className="text-base lg:text-lg text-gray-800">{item}</p>
                   </div>
                 ))}
               </div>
@@ -307,39 +305,19 @@ export function MenuPage() {
               </div>
             </div>
 
-            {/* Small Plates Pricing */}
+            {/* Small Plates (prices hidden per client request) */}
             <div className="bg-white rounded-lg shadow-lg p-6 lg:p-10 mb-8">
               <h3 className="text-2xl lg:text-3xl mb-6 text-center" style={{ color: '#7F371F', fontFamily: 'var(--font-headline)' }}>
                 Small Plates & After-Party Bites
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                {[
-                  { name: 'Rasta Pasta & Jerk Chicken', price: 'N6,000' },
-                  { name: 'Loaded Fries with Chicken and Beef Suya', price: 'N6,500' },
-                  { name: 'Prawn Linguine with Cherry Tomatoes', price: 'N6,500' },
-                  { name: 'Chicken and Mushroom Pasta', price: 'N6,500' },
-                  { name: 'Guava/Lime Glazed Beef Ribs & Silky Potato Mash with Jamaican Slaw', price: 'N7,500' },
-                  { name: 'Mini Belgian Waffles with Crispy Chicken Wings', price: 'N5,500' },
-                  { name: 'Oxtail with Rice and Peas, Plantain Waffle Disk', price: 'N7,500' },
-                  { name: 'Asun Jollof', price: 'TBA' },
-                  { name: 'Lamb Chops and Grilled Creamy Potatoes', price: 'N8,500' },
-                  { name: 'Chicken Stir-fry Noodles', price: 'N5,500' },
-                  { name: 'Hibachi Bowl - Special Fried Rice with Sliced Beef Steak and Drizzle of Yum-Yum Sauce', price: 'N6,500' },
-                  { name: 'Ewa Agoyin Waffle', price: 'N5,000' },
-                  { name: 'White Rice and Fried Palm Oil Stew with Protein Cutlets', price: 'N6,500' },
-                ].map((item, index) => (
+                {menuData.smallplates.items.map((item, index) => (
                   <div
                     key={index}
-                    className="p-4 rounded-lg border flex justify-between items-start gap-4 hover:shadow-md transition-all duration-300"
+                    className="p-4 rounded-lg border hover:shadow-md transition-all duration-300"
                     style={{ borderColor: '#E8CAB0', backgroundColor: '#FDFCFA' }}
                   >
-                    <span className="text-sm lg:text-base text-gray-800 flex-1">{item.name}</span>
-                    <span 
-                      className="text-sm lg:text-base font-medium flex-shrink-0"
-                      style={{ color: '#9F5A3B' }}
-                    >
-                      {item.price}
-                    </span>
+                    <span className="text-sm lg:text-base text-gray-800">{item}</span>
                   </div>
                 ))}
               </div>
