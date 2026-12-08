@@ -76,7 +76,7 @@ const HeroBanner = () => {
           >
             <Link
               to="/menu"
-              className="px-8 py-4 rounded-md text-white text-base lg:text-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
+              className="w-full max-w-xs sm:w-56 text-center px-8 py-4 rounded-md border border-transparent text-white text-base lg:text-lg transition-all duration-300 hover:shadow-xl hover:scale-105"
               style={{ backgroundColor: "#9F5A3B" }}
             >
               View Our Menu
@@ -84,7 +84,7 @@ const HeroBanner = () => {
 
             <Link
               to="/contact"
-              className="bg-white/20 hover:bg-white/30 px-8 py-4 rounded-lg text-white text-base lg:text-lg transition-all duration-300 hover:shadow-xl hover:scale-105 backdrop-blur-sm border border-white/30"
+              className="w-full max-w-xs sm:w-56 text-center bg-white/20 hover:bg-white/30 px-8 py-4 rounded-md text-white text-base lg:text-lg transition-all duration-300 hover:shadow-xl hover:scale-105 backdrop-blur-sm border border-white/30"
             >
               Enquire Now
             </Link>

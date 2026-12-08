@@ -25,10 +25,14 @@ useEffect(() => {
   });
 
   const labelClass = 'block text-sm font-medium mb-1.5 text-gray-700';
-  const fieldBase =
-    'w-full px-4 py-2 text-sm lg:text-base rounded-md border focus:outline-none focus:ring-2 transition-all';
+  // Colours live in classes (not inline styles) so the focus states can override them.
+  const fieldBase = [
+    'w-full px-4 py-2 text-sm lg:text-base text-[#2C1810] rounded-md border transition-all duration-200',
+    'border-[#E8CAB0] bg-[#FDFCFA] placeholder:text-gray-400 caret-[#9F5A3B] accent-[#9F5A3B]',
+    'hover:border-[#D4B193]',
+    'focus:outline-none focus:border-[#9F5A3B] focus:bg-white focus:ring-4 focus:ring-[#B87956]/20',
+  ].join(' ');
   const inputClass = `${fieldBase} h-11`;
-  const inputStyle = { borderColor: '#E8CAB0', backgroundColor: '#FDFCFA' };
 
   const [submitted, setSubmitted] = useState(false);
 
@@ -230,7 +234,6 @@ useEffect(() => {
                         value={formData.name}
                         onChange={handleChange}
                         className={inputClass}
-                        style={inputStyle}
                       />
                     </div>
 
@@ -248,7 +251,6 @@ useEffect(() => {
                           value={formData.email}
                           onChange={handleChange}
                           className={inputClass}
-                          style={inputStyle}
                         />
                       </div>
                       <div>
@@ -264,7 +266,6 @@ useEffect(() => {
                           value={formData.phone}
                           onChange={handleChange}
                           className={inputClass}
-                          style={inputStyle}
                         />
                       </div>
                     </div>
@@ -280,7 +281,6 @@ useEffect(() => {
                           value={formData.eventType}
                           onChange={handleChange}
                           className={inputClass}
-                          style={inputStyle}
                         >
                           <option value="">Select event type</option>
                           {eventTypes.map((type) => (
@@ -301,7 +301,6 @@ useEffect(() => {
                           value={formData.eventDate}
                           onChange={handleChange}
                           className={inputClass}
-                          style={inputStyle}
                         />
                       </div>
                     </div>
@@ -318,7 +317,6 @@ useEffect(() => {
                         onChange={handleChange}
                         placeholder="Tell us more about your event, dietary requirements, or any special requests..."
                         className={`${fieldBase} resize-none`}
-                        style={inputStyle}
                       />
                     </div>
 

@@ -1,7 +1,8 @@
 import { Link, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
 import { useState,useEffect } from "react";
-import logo from "../../assets/brown-logo.png";
+import brownLogo from "../../assets/brown-logo.png";
+import whiteLogo from "../../assets/white-logo.png";
 export function Navbar() {
    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -11,14 +12,20 @@ export function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the mobile menu on any navigation; only jump to the top when the page
+  // itself changes, not when just the query string changes (e.g. menu tabs).
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
   }, [location]);
+
+  useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const navLinks = [
     { path: '/', label: 'Home' },
@@ -39,7 +46,7 @@ export function Navbar() {
             {/* Logo */}
            <Link to="/" className="flex items-center">
   <img
-    src={logo}
+    src={scrolled ? brownLogo : whiteLogo}
     alt="The Petite Platter"
     className="h-10 lg:h-16 w-auto object-contain"
   />
