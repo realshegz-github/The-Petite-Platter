@@ -1,35 +1,14 @@
 import { Link } from 'react-router';
-import { ChefHat, Sparkles, Users, Award, Crosshair, Palette, Handshake, Gem } from 'lucide-react';
+import { Crosshair, Palette, Handshake, Gem } from 'lucide-react';
 import { motion, MotionConfig, type Variants } from 'framer-motion';
 import { ImageWithFallback } from '~/components/fig/ImageWithFallback';
+import { ServicesSection } from '~/components/sections/ServicesSection';
 import aboutUs from "../../assets/about-us.jpg";
 import canapes2 from "../../assets/canapes2.jpg";
 import smallPlate3 from "../../assets/small-plate3.jpg";
 import sweetOption1 from "../../assets/sweet-option1.jpg";
 
 export function HomePage() {
-  const services = [
-    {
-      icon: Sparkles,
-      title: 'Luxury Canapé Catering',
-      description: 'Curated small bites designed for refined celebrations and high-touch events.',
-    },
-    {
-      icon: Users,
-      title: 'Private Celebrations',
-      description: 'Weddings, engagement soirées, hen nights, and intimate milestone gatherings.',
-    },
-    {
-      icon: ChefHat,
-      title: 'Corporate Events',
-      description: 'Professional catering for launches, receptions, and executive meetings.',
-    },
-    {
-      icon: Award,
-      title: 'Dessert Collection',
-      description: 'Refined confections created with balance and subtlety.',
-    },
-  ];
 
   const values = [
     {
@@ -215,45 +194,7 @@ export function HomePage() {
         </section>
       </MotionConfig>
 
-      {/* Services Section */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 
-              className="text-3xl lg:text-5xl mb-6"
-              style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
-            >
-              Our Services
-            </h2>
-            <p className="text-base lg:text-lg text-gray-700">
-              Curated culinary experiences designed for refined celebrations
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <div
-                  key={index}
-                  className="p-6 lg:p-8 rounded-lg border-2 hover:shadow-xl transition-all duration-300"
-                  style={{ borderColor: '#E8CAB0' }}
-                >
-                  <div
-                    className="w-14 h-14 rounded-full flex items-center justify-center mb-4"
-                    style={{ backgroundColor: '#E8CAB0' }}
-                  >
-                    <Icon size={28} style={{ color: '#7F371F' }} />
-                  </div>
-                  <h3 className="text-xl lg:text-2xl mb-3" style={{ color: '#7F371F' }}>
-                    {service.title}
-                  </h3>
-                  <p className="text-base text-gray-700 leading-relaxed">{service.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <ServicesSection subtitle="Curated culinary experiences designed for refined celebrations" />
 
       {/* Featured Menu Preview */}
       <section className="py-16 lg:py-24" style={{ backgroundColor: '#FDFCFA' }}>
@@ -275,21 +216,26 @@ export function HomePage() {
                 title: 'Luxury Canapés',
                 image: canapes2,
                 description: 'Elevated small bites crafted with precision',
+                category: 'canapes',
               },
               {
                 title: 'Small Plates',
                 image: smallPlate3,
                 description: 'Thoughtfully composed dishes',
+                category: 'smallplates',
               },
               {
                 title: 'Desserts',
                 image: sweetOption1,
                 description: 'Refined confections with balance',
+                category: 'sweet',
               },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="group cursor-pointer rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+            ].map((item) => (
+              <Link
+                key={item.category}
+                to={`/menu?category=${item.category}`}
+                aria-label={`View ${item.title} on the menu`}
+                className="group block rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B87956]/50"
               >
                 <div className="relative h-64 overflow-hidden">
                   <ImageWithFallback
@@ -303,9 +249,15 @@ export function HomePage() {
                       {item.title}
                     </h3>
                     <p className="text-sm">{item.description}</p>
+                    <span className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium opacity-90 group-hover:opacity-100">
+                      <span className="border-b border-white/60 pb-0.5">Explore selection</span>
+                      <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden>
+                        →
+                      </span>
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="text-center mt-12">

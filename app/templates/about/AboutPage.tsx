@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import {
   Target,
-  CheckCircle,
   Users,
   MessageCircle,
   ScrollText,
@@ -17,6 +16,7 @@ import {
 import { motion, MotionConfig, type Variants } from 'framer-motion';
 import { ImageWithFallback } from '~/components/fig/ImageWithFallback';
 import { Testimonials } from './Testimonials';
+import { ServicesSection } from '~/components/sections/ServicesSection';
 import aboutUs from "../../assets/about-us.jpg";
 import heroBg from "../../assets/hero-culinary.jpg";
 
@@ -39,53 +39,6 @@ export function AboutPage() {
     },
   ];
 
-  const services = [
-    {
-      title: 'Luxury Canapé Catering',
-      description: 'Curated small bites designed for refined celebrations and high-touch events.',
-      features: [
-        'Passed canapé service',
-        'Curated tasting selections',
-        'Bespoke dietary-conscious options',
-      ],
-    },
-    {
-      title: 'Private Celebrations',
-      description: 'We design menus for weddings, engagement soirées, hen nights, intimate dinners, and milestone gatherings.',
-      features: [
-        'Harmonious flavor profiles',
-        'Beautiful presentation',
-        'Atmospheric coordination',
-      ],
-    },
-    {
-      title: 'Corporate & Brand Events',
-      description: 'For launches, receptions, executive meetings, and networking gatherings.',
-      features: [
-        'Sophisticated brand alignment',
-        'Discreet timing',
-        'Polished execution',
-      ],
-    },
-    {
-      title: 'Branded Lunch Boxes',
-      description: 'Thoughtfully curated boxed meals designed for corporate events and conferences.',
-      features: [
-        'Elegantly packaged',
-        'Balanced flavors',
-        'Brand customization available',
-      ],
-    },
-    {
-      title: 'Dessert & Confection Collection',
-      description: 'Refined confections created with balance and subtlety.',
-      features: [
-        'Mini tartlets',
-        'Signature cheesecakes',
-        'Seasonal collections',
-      ],
-    },
-  ];
 
   const approach = [
     {
@@ -238,44 +191,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 lg:mb-16">
-            <h2 
-              className="text-3xl lg:text-5xl mb-6"
-              style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
-            >
-              Our Services
-            </h2>
-            <p className="text-base lg:text-lg text-gray-700 max-w-2xl mx-auto">
-              Comprehensive catering solutions designed for every occasion
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="p-6 lg:p-8 rounded-lg border-2 hover:shadow-xl transition-all duration-300"
-                style={{ borderColor: '#E8CAB0', backgroundColor: '#FDFCFA' }}
-              >
-                <h3 className="text-xl lg:text-2xl mb-3" style={{ color: '#7F371F' }}>
-                  {service.title}
-                </h3>
-                <p className="text-base text-gray-700 mb-4">{service.description}</p>
-                <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                      <CheckCircle size={18} className="flex-shrink-0 mt-0.5" style={{ color: '#9F5A3B' }} />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServicesSection />
 
       <MotionConfig reducedMotion="user">
       {/* Our Approach */}
