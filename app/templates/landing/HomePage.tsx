@@ -1,7 +1,11 @@
 import { Link } from 'react-router';
-import { ChefHat, Sparkles, Users, Award } from 'lucide-react';
+import { ChefHat, Sparkles, Users, Award, Crosshair, Palette, Handshake, Gem } from 'lucide-react';
+import { motion, MotionConfig, type Variants } from 'framer-motion';
 import { ImageWithFallback } from '~/components/fig/ImageWithFallback';
-import heroBg from "../../assets/hero-culinary.jpg";
+import aboutUs from "../../assets/about-us.jpg";
+import canapes2 from "../../assets/canapes2.jpg";
+import smallPlate3 from "../../assets/small-plate3.jpg";
+import sweetOption1 from "../../assets/sweet-option1.jpg";
 
 export function HomePage() {
   const services = [
@@ -28,11 +32,36 @@ export function HomePage() {
   ];
 
   const values = [
-    'Precision in execution',
-    'Refined creativity',
-    'Thoughtful collaboration',
-    'Consistency without compromise',
+    {
+      icon: Crosshair,
+      title: 'Precision in Execution',
+      description: 'Every element timed, portioned and plated to a defined standard.',
+    },
+    {
+      icon: Palette,
+      title: 'Refined Creativity',
+      description: 'Global technique with a subtle Nigerian accent and contemporary presentation.',
+    },
+    {
+      icon: Handshake,
+      title: 'Thoughtful Collaboration',
+      description: 'We listen first, then shape each menu around your event and your guests.',
+    },
+    {
+      icon: Gem,
+      title: 'Consistency Without Compromise',
+      description: 'The same care on the hundredth plate as on the first.',
+    },
   ];
+
+  const fadeUp: Variants = {
+    hidden: { opacity: 0, y: 24 },
+    visible: (i: number = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
+    }),
+  };
 
   return (
     <div className="">
@@ -71,8 +100,8 @@ export function HomePage() {
             </div>
             <div className="relative h-100 lg:h-125 rounded-lg overflow-hidden shadow-2xl">
               <ImageWithFallback
-                src="https://images.unsplash.com/photo-1769955817432-641929f613f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjdWxpbmFyeSUyMGNoZWYlMjBjb29raW5nJTIwa2l0Y2hlbiUyMHByb2Zlc3Npb25hbHxlbnwxfHx8fDE3NzI4MDI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080"
-                alt="Professional culinary preparation"
+                src={aboutUs}
+                alt="The Petite Platter team plating canapés in the kitchen"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -80,43 +109,111 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-16 lg:py-24" style={{ backgroundColor: '#E7E1D5' }}>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-            <h2 
-              className="text-3xl lg:text-5xl mb-6"
-              style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
-            >
-              Our Commitment to Excellence
-            </h2>
-            <p className="text-base lg:text-lg text-gray-700 leading-relaxed">
-              Excellence, for us, is in the detail. From ingredient selection to final plating,
-              every step is measured, refined, and intentional.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {values.map((value, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 lg:p-8 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 text-center"
+      {/* Commitment to Excellence */}
+      <MotionConfig reducedMotion="user">
+        <section className="relative py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: '#E7E1D5' }}>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full opacity-70 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #F5EDE3 0%, transparent 70%)' }}
+          />
+          <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+              {/* Statement */}
+              <motion.div
+                className="lg:col-span-5"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.4 }}
               >
-                <div
-                  className="w-12 h-12 rounded-full mx-auto mb-4 flex items-center justify-center"
-                  style={{ backgroundColor: '#E8CAB0' }}
-                >
-                  <span className="text-xl" style={{ color: '#7F371F' }}>
-                    ✦
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="h-px w-10" style={{ backgroundColor: '#B87956' }} />
+                  <span className="text-xs lg:text-sm uppercase tracking-[0.3em]" style={{ color: '#9F5A3B' }}>
+                    Our Promise
                   </span>
                 </div>
-                <p className="text-base lg:text-lg font-medium" style={{ color: '#2C1810' }}>
-                  {value}
+                <h2
+                  className="text-3xl lg:text-5xl leading-tight mb-6"
+                  style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
+                >
+                  Our Commitment to Excellence
+                </h2>
+                <p className="text-base lg:text-lg text-gray-700 leading-relaxed mb-8">
+                  Excellence, for us, is in the detail. From ingredient selection to final plating,
+                  every step is measured, refined, and intentional.
                 </p>
+                <blockquote className="border-l-2 pl-5 mb-10" style={{ borderColor: '#B87956' }}>
+                  <p
+                    className="text-lg lg:text-xl italic"
+                    style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
+                  >
+                    Composed, consistent, disciplined and detail-driven.
+                  </p>
+                </blockquote>
+                <Link
+                  to="/about"
+                  className="group inline-flex items-center gap-2 text-sm lg:text-base font-medium"
+                  style={{ color: '#9F5A3B' }}
+                >
+                  <span className="border-b pb-0.5" style={{ borderColor: '#B87956' }}>
+                    See how we work
+                  </span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              </motion.div>
+
+              {/* Values */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
+                {values.map((value, index) => {
+                  const Icon = value.icon;
+                  return (
+                    <motion.div
+                      key={value.title}
+                      className="group relative overflow-hidden bg-white rounded-2xl p-7 lg:p-8 border shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                      style={{ borderColor: '#E8CAB0' }}
+                      variants={fadeUp}
+                      custom={index}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.3 }}
+                    >
+                      <span
+                        aria-hidden
+                        className="absolute top-5 right-6 text-4xl leading-none select-none"
+                        style={{ fontFamily: 'var(--font-headline)', color: '#7F371F', opacity: 0.1 }}
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div
+                        className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 transition-colors duration-300"
+                        style={{ backgroundColor: '#F5EDE3', border: '1px solid #E8CAB0' }}
+                      >
+                        <Icon size={22} strokeWidth={1.5} style={{ color: '#9F5A3B' }} />
+                      </div>
+                      <h3
+                        className="text-lg lg:text-xl mb-2"
+                        style={{ fontFamily: 'var(--font-headline)', color: '#7F371F' }}
+                      >
+                        {value.title}
+                      </h3>
+                      <p className="text-sm lg:text-base text-gray-700 leading-relaxed">{value.description}</p>
+                      {/* Accent bar that grows on hover */}
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-1 w-0 transition-all duration-500 group-hover:w-full"
+                        style={{ background: 'linear-gradient(to right, #9F5A3B, #B87956)' }}
+                      />
+                    </motion.div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </MotionConfig>
 
       {/* Services Section */}
       <section className="py-16 lg:py-24 bg-white">
@@ -176,17 +273,17 @@ export function HomePage() {
             {[
               {
                 title: 'Luxury Canapés',
-                image: 'https://images.unsplash.com/photo-1760594308930-06b631dd916b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaW5lJTIwZGluaW5nJTIwc21hbGwlMjBwbGF0ZXMlMjBlbGVnYW50JTIwZm9vZHxlbnwxfHx8fDE3NzI4MDI4ODV8MA&ixlib=rb-4.1.0&q=80&w=1080',
+                image: canapes2,
                 description: 'Elevated small bites crafted with precision',
               },
               {
                 title: 'Small Plates',
-                image: 'https://images.unsplash.com/photo-1712318457454-2085a9150cd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwYXN0YSUyMGxpbmd1aW5lJTIwZm9vZCUyMHBob3RvZ3JhcGh5fGVufDF8fHx8MTc3MjgwMjg4N3ww&ixlib=rb-4.1.0&q=80&w=1080',
+                image: smallPlate3,
                 description: 'Thoughtfully composed dishes',
               },
               {
                 title: 'Desserts',
-                image: 'https://images.unsplash.com/photo-1588007327841-9ccff3ef0288?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNzZXJ0JTIwdGFydCUyMHBhc3RyeSUyMGVsZWdhbnR8ZW58MXx8fHwxNzcyODAyODg4fDA&ixlib=rb-4.1.0&q=80&w=1080',
+                image: sweetOption1,
                 description: 'Refined confections with balance',
               },
             ].map((item, index) => (

@@ -2,6 +2,9 @@
 .env
 /node_modules/
 
+# Full-size originals kept by scripts/optimize-images.mjs
+/assets-original/
+
 # React Router
 /.react-router/
 /build/
